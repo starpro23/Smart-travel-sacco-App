@@ -5,113 +5,269 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>SMART SACCO - Admin Dashboard</title>
   <link rel="stylesheet" href="admindashboard.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
   <div class="container">
     <header>
       <div class="logo">
-        <img src="https://via.placeholder.com/50" alt="Logo">
+        <img src="https://via.placeholder.com/50" alt="">
         <div>
           <h1>SMART SACCO</h1>
           <small>Business Management System</small>
         </div>
       </div>
+      <div class="header-actions">
+        <span id="current-date"></span>
+        <button class="btn btn-secondary" id="refresh-btn">
+          <i class="fas fa-sync-alt"></i> Refresh Data
+        </button>
+      </div>
     </header>
 
     <nav class="nav-bar">
-      <button>Dashboard Overview</button>
-      <button>Vehicle Management</button>
-      <button>Staff Management</button>
-      <button>Route Management</button>
+      <button data-section="overview">Dashboard Overview</button>
+      <button data-section="vehicles">Vehicle Management</button>
+      <button data-section="staff">Staff Management</button>
+      <button data-section="routes">Route Management</button>
+      <button data-section="complaints">Customer Feedback</button>
+      <button data-section="reports">Reports & Analytics</button>
     </nav>
 
-    <section class="section">
+    <section class="section" id="overview-section">
+      <h2>Dashboard Overview</h2>
       <div class="cards">
-        <div class="card">Active Vehicles Today<br><strong>24</strong></div>
-        <div class="card">Total Number of Drivers<br><strong>38</strong></div>
-        <div class="card">Completed Trips Today<br><strong>112</strong></div>
-        <div class="card">Real-Time Location of Vehicles<br><img src="https://via.placeholder.com/150" alt="Map"></div>
-        <div class="card">Complaints Received Today<br><strong>5</strong></div>
+        <div class="card">
+          <div class="card-icon">
+            <i class="fas fa-bus"></i>
+          </div>
+          <div class="card-content">
+            <h3>Active Vehicles Today</h3>
+            <strong id="active-vehicles">24</strong>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-icon">
+            <i class="fas fa-users"></i>
+          </div>
+          <div class="card-content">
+            <h3>Total Number of Drivers</h3>
+            <strong id="total-drivers">38</strong>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-icon">
+            <i class="fas fa-route"></i>
+          </div>
+          <div class="card-content">
+            <h3>Completed Trips Today</h3>
+            <strong id="completed-trips">112</strong>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-icon">
+            <i class="fas fa-map-marked-alt"></i>
+          </div>
+          <div class="card-content">
+            <h3>Real-Time Vehicle Locations</h3>
+            <div class="mini-map">Live Map View</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-icon">
+            <i class="fas fa-comment-alt"></i>
+          </div>
+          <div class="card-content">
+            <h3>Complaints Received Today</h3>
+            <strong id="complaints-today">5</strong>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="section">
-      <h2>Vehicle Management</h2>
-      <button class="btn">Add Vehicle</button>
+    <section class="section" id="vehicles-section">
+      <div class="section-header">
+        <h2>Vehicle Management</h2>
+        <button class="btn" id="add-vehicle-btn">
+          <i class="fas fa-plus"></i> Add Vehicle
+        </button>
+      </div>
       <div class="table-responsive">
-        <table>
-          <tr><th>Registration Number</th><th>Vehicle Type</th><th>Insurance & Inspection Status</th><th>Seating Capacity</th><th>Assigned Driver</th><th>GPS Tracking Link</th><th>Action</th></tr>
-          <tr><td>KAA 123A</td><td>14-seater</td><td class="status-valid">Valid</td><td>14</td><td>John Mwangi</td><td><a href="#">View GPS</a></td><td><button class="btn">Delete</button></td></tr>
-          <tr><td>KBB 456B</td><td>33-seater</td><td class="status-expiring">Expiring Soon</td><td>33</td><td>Mary Wanjiku</td><td><a href="#">View GPS</a></td><td><button class="btn">Delete</button></td></tr>
-          <tr><td>KCC 789C</td><td>14-seater</td><td class="status-valid">Valid</td><td>14</td><td>Peter Otieno</td><td><a href="#">View GPS</a></td><td><button class="btn">Delete</button></td></tr>
+        <table id="vehicle-table">
+          <thead>
+            <tr>
+              <th>Registration Number</th>
+              <th>Vehicle Type</th>
+              <th>Insurance Status</th>
+              <th>Seating Capacity</th>
+              <th>Assigned Driver</th>
+              <th>GPS Tracking</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="vehicle-table-body">
+            <!-- Vehicle data will be populated by JavaScript -->
+          </tbody>
         </table>
       </div>
     </section>
 
-    <section class="section">
-      <h2>Staff Management</h2>
-      <button class="btn">Create Staff Portal</button>
+    <section class="section" id="staff-section">
+      <div class="section-header">
+        <h2>Staff Management</h2>
+        <button class="btn" id="add-staff-btn">
+          <i class="fas fa-user-plus"></i> Add Staff
+        </button>
+      </div>
       <div class="table-responsive">
-        <table>
-          <tr><th>Full Name</th><th>ID Number</th><th>Contact Info</th><th>Role</th><th>License Number & Validity</th><th>Assigned Matatu</th><th>Employment Start Date</th><th>Action</th></tr>
-          <tr><td>John Mwangi</td><td>12345678</td><td>0723456789</td><td>Driver</td><td>DL12345 (Valid)</td><td>KAA 123A</td><td>2020-01-15</td><td><button class="btn">Delete</button></td></tr>
-          <tr><td>Mary Wanjiku</td><td>87654321</td><td>0723456789</td><td>Driver</td><td>DL67890 (Expiring)</td><td>KBB 456B</td><td>2019-06-10</td><td><button class="btn">Delete</button></td></tr>
-          <tr><td>Peter Otieno</td><td>11223344</td><td>0701234567</td><td>Driver</td><td>DL54321 (Valid)</td><td>KCC 789C</td><td>2021-03-22</td><td><button class="btn">Delete</button></td></tr>
+        <table id="staff-table">
+          <thead>
+            <tr>
+              <th>Full Name</th>
+              <th>ID Number</th>
+              <th>Contact Info</th>
+              <th>Role</th>
+              <th>License Details</th>
+              <th>Assigned Vehicle</th>
+              <th>Start Date</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="staff-table-body">
+            <!-- Staff data will be populated by JavaScript -->
+          </tbody>
         </table>
       </div>
     </section>
 
-    <section class="section">
-      <h2>Route Management</h2>
+    <section class="section" id="routes-section">
+      <div class="section-header">
+        <h2>Route Management</h2>
+        <button class="btn" id="add-route-btn">
+          <i class="fas fa-road"></i> Add Route
+        </button>
+      </div>
       <div class="table-responsive">
-        <table>
-          <tr><th>Route Name</th><th>Route Number</th><th>Stages / Stops</th><th>Distance (km)</th><th>Fare per Stop/Zone</th><th>Assigned Vehicles</th><th>Daily Trips</th></tr>
-          <tr><td>Nairobi - Thika</td><td>001</td><td>5</td><td>40</td><td>Ksh 100</td><td>3</td><td>12</td></tr>
-          <tr><td>Nairobi - Kiambu</td><td>002</td><td>6</td><td>30</td><td>Ksh 80</td><td>2</td><td>10</td></tr>
-          <tr><td>Nairobi - Ruiru</td><td>003</td><td>6</td><td>35</td><td>Ksh 90</td><td>4</td><td>15</td></tr>
+        <table id="route-table">
+          <thead>
+            <tr>
+              <th>Route Name</th>
+              <th>Route Number</th>
+              <th>Stops</th>
+              <th>Distance (km)</th>
+              <th>Fare</th>
+              <th>Assigned Vehicles</th>
+              <th>Daily Trips</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="route-table-body">
+            <!-- Route data will be populated by JavaScript -->
+          </tbody>
         </table>
       </div>
     </section>
 
-    <section class="section">
-      <h2>Customer Feedback & Complaints</h2>
+    <section class="section" id="complaints-section">
+      <div class="section-header">
+        <h2>Customer Feedback & Complaints</h2>
+        <button class="btn" id="resolve-all-btn">
+          <i class="fas fa-check-circle"></i> Mark All Resolved
+        </button>
+      </div>
       <div class="table-responsive">
-        <table>
-          <tr><th>Complaint</th><th>Category</th><th>Status</th><th>Passenger Info</th><th>Action</th></tr>
-          <tr><td>Bus was late by 30 minutes</td><td>Delay</td><td class="status-pending">Pending</td><td>Anonymous</td><td><button class="btn">View</button></td></tr>
-          <tr><td>Driver was rude</td><td>Rudeness</td><td class="status-resolved">Resolved</td><td>Jane W.</td><td><button class="btn">View</button></td></tr>
-          <tr><td>Overcharged fare</td><td>Overcharging</td><td class="status-pending">Pending</td><td>Anonymous</td><td><button class="btn">View</button></td></tr>
+        <table id="complaint-table">
+          <thead>
+            <tr>
+              <th>Complaint</th>
+              <th>Category</th>
+              <th>Status</th>
+              <th>Passenger Info</th>
+              <th>Date</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="complaint-table-body">
+            <!-- Complaint data will be populated by JavaScript -->
+          </tbody>
         </table>
       </div>
     </section>
 
-    <section class="section">
+    <section class="section" id="reports-section">
       <h2>Reports & Analytics</h2>
       <p>Exportable insights for performance tracking</p>
-      <button class="btn">Export to Excel</button>
-      <button class="btn">Export to PDF</button>
+      <div class="export-options">
+        <button class="btn export-btn" data-format="pdf">
+          <i class="fas fa-file-pdf"></i> Export to PDF
+        </button>
+        <button class="btn export-btn" data-format="excel">
+          <i class="fas fa-file-excel"></i> Export to Excel
+        </button>
+        <button class="btn export-btn" data-format="csv">
+          <i class="fas fa-file-csv"></i> Export to CSV
+        </button>
+        <button class="btn export-btn" data-format="print">
+          <i class="fas fa-print"></i> Print Report
+        </button>
+      </div>
+      <div class="report-filters">
+        <div class="filter-group">
+          <label for="date-range">Date Range:</label>
+          <select id="date-range">
+            <option value="today">Today</option>
+            <option value="week">This Week</option>
+            <option value="month" selected>This Month</option>
+            <option value="quarter">This Quarter</option>
+            <option value="year">This Year</option>
+            <option value="custom">Custom Range</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="report-type">Report Type:</label>
+          <select id="report-type">
+            <option value="performance">Performance Report</option>
+            <option value="financial">Financial Report</option>
+            <option value="maintenance">Maintenance Report</option>
+            <option value="customer">Customer Feedback Report</option>
+          </select>
+        </div>
+      </div>
     </section>
-
-    
   </div>
-
 
   <!-- Popup Form -->
-<div id="popup-form" class="popup-overlay">
-  <div class="popup-box">
-    <h3 id="popup-title">Add Entry</h3>
-    <form id="dynamic-form">
-      <div id="form-fields"></div>
-      <div class="popup-buttons">
-        <button type="submit" class="btn" id="addBtn">Add</button>
-        <button type="button" id="cancel-btn" class="btn btn-cancel">Cancel</button>
+  <div id="popup-form" class="popup-overlay">
+    <div class="popup-box">
+      <div class="popup-header">
+        <h3 id="popup-title">Add Entry</h3>
+        <button class="close-btn" id="close-popup">&times;</button>
       </div>
-    </form>
+      <form id="dynamic-form">
+        <div id="form-fields"></div>
+        <div class="popup-buttons">
+          <button type="submit" class="btn" id="submit-btn">Add</button>
+          <button type="button" class="btn btn-cancel" id="cancel-btn">Cancel</button>
+        </div>
+      </form>
+    </div>
   </div>
-</div>
 
+  <!-- Confirmation Modal -->
+  <div id="confirmation-modal" class="popup-overlay">
+    <div class="popup-box">
+      <div class="popup-header">
+        <h3>Confirm Action</h3>
+        <button class="close-btn" id="close-confirm">&times;</button>
+      </div>
+      <p id="confirm-message">Are you sure you want to perform this action?</p>
+      <div class="popup-buttons">
+        <button class="btn" id="confirm-yes">Yes</button>
+        <button class="btn btn-cancel" id="confirm-no">No</button>
+      </div>
+    </div>
+  </div>
 
   <script src="admin.js"></script>
-
 </body>
 </html>
